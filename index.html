@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Felsefe derslerinde geçen İngilizce kelimelerin ve teknik terimlerin ücretsiz Türkçe sözlüğü.">
+<link rel="canonical" href="https://hsyndmr80.github.io/felsefe-sozlugu/">
 <title>İngilizce Felsefe Sözlüğü</title>
 <script>
 const TK=matchMedia('(prefers-color-scheme:dark)');let tema=null;try{tema=localStorage.getItem('tema')}catch{}
@@ -43,7 +44,7 @@ footer{max-width:820px;margin:0 auto 40px;padding:16px 18px 0;border-top:1px sol
 <main><div class="arac"><div class="sek"><button id="m1" aria-pressed="true">Teknik Terimler</button><button id="m0" aria-pressed="false">Tüm Kelimeler</button></div>
 <input id="ara" type="search" placeholder="İngilizce ya da Türkçe ara" aria-label="Kelime ara"><select id="ders" aria-label="Derse göre süz"></select><label class="sec"><input type="checkbox" id="trg" checked> Türkçe karşılık</label><label class="sec"><input type="checkbox" id="eng" checked> İngilizce tanım</label></div>
 <div id="say" aria-live="polite"></div><ul id="liste"></ul><button id="dah" hidden>Daha fazla göster</button></main>
-<footer>Teknik terimlerin ve bazı kelimelerin İngilizce tanımları bu sözlük için yazıldı. Diğer İngilizce tanımlar WordNet 3.0'dan alındı, bir kısmı kısaltıldı.<details><summary>WordNet lisansı</summary><pre lang="en">WordNet Release 3.0
+<footer>Teknik terimlerin ve bazı kelimelerin İngilizce tanımları bu sözlük için yazıldı. Diğer İngilizce tanımlar WordNet 3.0'dan alındı, bir kısmı kısaltıldı. Ziyaret sayısı GoatCounter ile çerez kullanılmadan, anonim olarak ölçülür.<details><summary>WordNet lisansı</summary><pre lang="en">WordNet Release 3.0
 
 This software and database is being provided to you, the LICENSEE, by
 Princeton University under the following license.  By obtaining, using
@@ -106,4 +107,5 @@ $('m1').onclick=()=>mod(1);$('m0').onclick=()=>mod(0);$('ara').oninput=()=>ciz(1
 const sakla={al(k){try{return localStorage.getItem(k)}catch{return null}},yaz(k,v){try{localStorage.setItem(k,v)}catch{}}};
 for(const k of ['trg','eng']){$(k).checked=sakla.al(k)!=='0';$(k).onchange=()=>{sakla.yaz(k,$(k).checked?'1':'0');ciz(0)}}
 $('dah').onclick=()=>{const e=n;n+=100;$('liste').append(...bul.slice(e,n).map(kur));$('dah').hidden=bul.length<=n};ciz(1);
-</script></body></html>
+</script>
+<script data-goatcounter="https://hsyndmr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
