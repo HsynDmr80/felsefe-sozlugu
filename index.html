@@ -2,9 +2,14 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Felsefe derslerinde geçen İngilizce kelimelerin ve teknik terimlerin ücretsiz Türkçe sözlüğü.">
 <title>İngilizce Felsefe Sözlüğü</title>
+<script>
+const TK=matchMedia('(prefers-color-scheme:dark)');let tema=null;try{tema=localStorage.getItem('tema')}catch{}
+const temaKur=()=>{const k=tema?tema==='koyu':TK.matches;document.documentElement.dataset.tema=k?'koyu':'acik';const b=document.getElementById('tema');if(b)b.textContent=k?'☀ Açık görünüm':'☾ Koyu görünüm'};
+temaKur();TK.addEventListener('change',temaKur);
+</script>
 <style>
 :root{--z:#fbfbf9;--y:#1d2430;--s:#5b6573;--c:#d9dcd8;--v:#1f5c57;--vz:#e4efec;--k:#fff;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--z:#14181c;--y:#e8eaec;--s:#a0a9b3;--c:#333b43;--v:#7cc7bd;--vz:#1d3432;--k:#1b2025;color-scheme:dark}}
+[data-tema=koyu]{--z:#14181c;--y:#e8eaec;--s:#a0a9b3;--c:#333b43;--v:#7cc7bd;--vz:#1d3432;--k:#1b2025;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--z);color:var(--y);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
 main,header{max-width:820px;margin:auto;padding:0 18px}header{padding-top:32px}
@@ -30,9 +35,10 @@ ul{list-style:none;margin:0;padding:0}#liste>li{padding:14px 0;border-bottom:1px
 .yer h3{font-size:15px;margin:10px 0 2px}.yer h3:first-child{margin-top:0}.yer li{padding:2px 0}.yer span{color:var(--s)}
 .en{margin:6px 0 0;max-width:65ch}.en i{color:var(--s);font-size:14px}.bag{font-size:14px;color:var(--s);margin-top:4px}.bag a{color:var(--v);display:inline-block;padding:4px 0;margin-right:14px}
 footer{max-width:820px;margin:0 auto 40px;padding:16px 18px 0;border-top:1px solid var(--c);font-size:14px;color:var(--s)}footer pre{white-space:pre-wrap;font:12px/1.5 Consolas,monospace}summary{cursor:pointer;padding:8px 0}
+.bas{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:8px}.bas h1{margin:0}#tema{font-size:14px;white-space:nowrap}
 #dah{display:block;margin:20px auto 50px}
 </style></head><body>
-<header><h1>İngilizce Felsefe Sözlüğü</h1>
+<header><div class="bas"><h1>İngilizce Felsefe Sözlüğü</h1><button id="tema" type="button"></button></div>
 <p>Felsefe derslerinde geçen İngilizce kelimeler ve Türkçe karşılıkları. Bir kelimenin hangi derslerde, nerede geçtiğini görmek için yanındaki ders düğmesine bas. Türkçe karşılıkları ve İngilizce tanımları ayrı ayrı gizleyebilirsin. Karşılıklarda hata olabilir; önemli yerlerde ders kaynağına da bak. <a href="https://docs.google.com/forms/d/e/1FAIpQLSePBYUjjin6uez_IWd1GP4PiTn2aoFFMEmL9rufh6aQ6uV6LQ/viewform" target="_blank" rel="noopener">Hata bildir</a></p></header>
 <main><div class="arac"><div class="sek"><button id="m1" aria-pressed="true">Teknik Terimler</button><button id="m0" aria-pressed="false">Tüm Kelimeler</button></div>
 <input id="ara" type="search" placeholder="İngilizce ya da Türkçe ara" aria-label="Kelime ara"><select id="ders" aria-label="Derse göre süz"></select><label class="sec"><input type="checkbox" id="trg" checked> Türkçe karşılık</label><label class="sec"><input type="checkbox" id="eng" checked> İngilizce tanım</label></div>
@@ -73,6 +79,7 @@ const V={"ornek":"","dersler":{"PHIL101":"Introduction to Philosophy","PHIL103":
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const ad=k=>V.dersler[k]?k+' · '+V.dersler[k]:k, kc=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/i̇/g,'i');
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSePBYUjjin6uez_IWd1GP4PiTn2aoFFMEmL9rufh6aQ6uV6LQ/viewform?usp=pp_url&entry.1144026134=';
+temaKur();$('tema').onclick=()=>{tema=document.documentElement.dataset.tema==='koyu'?'acik':'koyu';try{localStorage.setItem('tema',tema)}catch{}temaKur()};
 let teknik=1,n=100,bul=[];
 $('ders').append(new Option('Bütün dersler',''),...Object.keys(V.dersler).map(k=>new Option(ad(k),k)));
 V.k.forEach(w=>w.q=[w.k,...w.b].map(kc));
